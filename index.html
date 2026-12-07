@@ -152,6 +152,48 @@ react/cjs/react-jsx-runtime.production.js:
 */
 
 </script>
+<script>
+/* --- عدّاد زيارات خفيف: مابيعطّلش الصفحة، ولو فشل مابيأثرش على أي حاجة --- */
+(function(){
+  var U="https://script.google.com/macros/s/AKfycbwrncHwGOxhv4KxBKIPeIgPGF7AF_dVkhCcGJBz1h2mbSpuo04u3NcD6KVUtW_DTgCe/exec";
+  var done={};
+  function sid(){
+    try{
+      var k="ay_v", v=localStorage.getItem(k);
+      if(!v){ v=Math.random().toString(36).slice(2,10)+Date.now().toString(36); try{localStorage.setItem(k,v);}catch(e){} }
+      return String(v).replace(/[^A-Za-z0-9]/g,"").slice(0,20);
+    }catch(e){ return "anon"+Math.random().toString(36).slice(2,10); }
+  }
+  function send(type){
+    try{
+      if(done[type]) return; done[type]=1;
+      var ref="";
+      try{ ref=(document.referrer||"").split("/")[2]||""; }catch(e){}
+      var body=JSON.stringify({action:"stats",type:type,sid:sid(),page:(location.hash||"").slice(0,30),ref:ref.slice(0,60)});
+      if(navigator.sendBeacon){
+        try{ if(navigator.sendBeacon(U,new Blob([body],{type:"text/plain;charset=utf-8"}))) return; }catch(e){}
+      }
+      try{ fetch(U,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,keepalive:true,mode:"no-cors"}).catch(function(){}); }catch(e){}
+    }catch(e){}
+  }
+  function boot(){
+    try{
+      if(typeof requestIdleCallback==="function") requestIdleCallback(function(){send("visit");},{timeout:5000});
+      else setTimeout(function(){send("visit");},1500);
+    }catch(e){}
+    try{
+      document.addEventListener("click",function(ev){
+        try{ if(ev.target&&ev.target.closest&&ev.target.closest("button.ay-add")) send("cart"); }catch(e){}
+      },true);
+    }catch(e){}
+  }
+  try{
+    if(/[?&]nt=1/.test(location.search)) return;
+    if(document.readyState==="complete") boot();
+    else window.addEventListener("load",boot,{once:true});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
 
