@@ -125,7 +125,7 @@ td.d{font-weight:700;color:var(--navy)}
       bars+="<i style='height:"+Math.max(2,h)+"px;background:"+col+"' title='"+all[k].label+": "+v+"'><b>"+(v||"")+"</b></i>";
     }
     $("bars").innerHTML=bars;
-    $("stamp").textContent="آخر تحديث: "+ar(d.updated||"");
+    $("stamp").textContent="آخر تحديث: "+(d.updated||"");
   }
 
   function load(){
